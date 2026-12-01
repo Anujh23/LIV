@@ -1,0 +1,547 @@
+@import "tailwindcss";
+
+@theme {
+  
+  --color-ink: #0a1b33;
+  --color-ink-2: #10264a;
+  --color-navy: #012251;
+  --color-gold: #d4a142;
+  --color-gold-deep: #8a6516; 
+  --color-amber: #ffc86b; 
+  --color-saffron: #ff8a3d; 
+  --color-paper: #f5f3ee;
+  --color-paper-2: #fbfaf6; 
+  --color-sand: #ede7db; 
+  --color-sheet: #fffefa; 
+  --color-mist: #9aa3bf;
+  --color-mist-deep: #4b5573; 
+  --color-hairline: rgb(245 243 238 / 0.12);
+  --color-hairline-ink: rgb(10 27 51 / 0.14);
+
+  
+  --ease-brand: cubic-bezier(0.16, 1, 0.3, 1);
+
+  
+  --text-step--2: 0.6875rem; 
+  --text-step--2--line-height: 1.4;
+  --text-step--1: 0.8125rem; 
+  --text-step--1--line-height: 1.5;
+  --text-step-0: 1.0625rem; 
+  --text-step-0--line-height: 1.6;
+  --text-step-1: 1.4165rem; 
+  --text-step-1--line-height: 1.35;
+  --text-step-2: clamp(1.4165rem, 1.25rem + 0.7vw, 1.8875rem); 
+  --text-step-2--line-height: 1.2;
+  --text-step-3: clamp(1.8875rem, 1.5rem + 1.6vw, 2.5rem); 
+  --text-step-3--line-height: 1.12;
+  --text-step-4: clamp(2.25rem, 1.6rem + 2.8vw, 3.35rem); 
+  --text-step-4--line-height: 1.04;
+  --text-step-5: clamp(2.75rem, 1.7rem + 4.6vw, 4.5rem); 
+  --text-step-5--line-height: 1;
+  --text-step-6: clamp(3.25rem, 1.8rem + 6.4vw, 6rem); 
+  --text-step-6--line-height: 0.96;
+}
+
+@theme inline {
+  --font-display: var(--font-newsreader), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-line: var(--line);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+}
+
+:root {
+  --fg: #0a1b33;
+  --fg-muted: #4b5573;
+  --line: rgb(10 27 51 / 0.14);
+  --surface: #fbfaf6;
+  --accent: #8a6516;
+  --focus: #012251;
+}
+
+.tone-dark {
+  --fg: #f5f3ee;
+  --fg-muted: #9aa3bf;
+  --line: rgb(245 243 238 / 0.12);
+  --surface: #10264a;
+  --accent: #d4a142;
+  --focus: #ffc86b;
+  color: var(--fg);
+}
+.tone-light {
+  --fg: #0a1b33;
+  --fg-muted: #4b5573;
+  --line: rgb(10 27 51 / 0.14);
+  --surface: #fbfaf6;
+  --accent: #8a6516;
+  --focus: #012251;
+  color: var(--fg);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    -webkit-text-size-adjust: 100%;
+    background-color: #f5f3ee;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-step-0);
+    line-height: 1.6;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: #d4a142;
+    color: #0a1b33;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+  @media (min-width: 40rem) {
+    font-size: 0.75rem;
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
+}
+
+@utility rule {
+  border-top: 1px solid var(--line);
+}
+@utility rule-b {
+  border-bottom: 1px solid var(--line);
+}
+@utility rule-dashed {
+  border-top: 1px dashed var(--line);
+}
+
+@utility grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n' x='0' y='0'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.04 0 0 0 0 0.1 0 0 0 0 0.2 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@utility rise {
+  animation: brand-rise 600ms var(--ease-brand) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@utility field {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 35%, transparent);
+  border-radius: 0;
+  transition: border-color 200ms var(--ease-brand);
+  &::placeholder {
+    color: var(--fg-muted);
+    opacity: 0.8;
+  }
+  &:hover {
+    border-bottom-color: color-mix(in srgb, var(--fg) 60%, transparent);
+  }
+  &:focus {
+    outline: none;
+    border-bottom-color: var(--accent);
+    box-shadow: 0 1px 0 0 var(--accent);
+  }
+  &:focus-visible {
+    outline: none;
+  }
+}
+
+.tone-dark select option {
+  background-color: #10264a;
+  color: #f5f3ee;
+}
+.tone-light select option {
+  background-color: #fbfaf6;
+  color: #0a1b33;
+}
+
+.mark {
+  overflow: visible;
+}
+.mark-glide,
+.mark-wing,
+.mark-wing-hover,
+.mark-tail {
+  transform-box: view-box;
+}
+.mark-glide {
+  transform-origin: 240px 250px;
+  animation: mark-glide 6.5s ease-in-out 1.8s infinite;
+}
+.mark-wing {
+  transform-origin: 330px 262px;
+  animation:
+    mark-flap 700ms cubic-bezier(0.45, 0, 0.55, 1) 250ms 2,
+    mark-beat 9s ease-in-out 2.4s infinite;
+}
+.mark-tail {
+  transform-origin: 205px 335px;
+  animation:
+    mark-tail 700ms ease-in-out 250ms 2,
+    mark-tail-beat 9s ease-in-out 2.4s infinite;
+}
+.mark-wing-hover {
+  transform-origin: 330px 262px;
+}
+.mark-host:hover .mark-wing-hover,
+.mark-host:focus-visible .mark-wing-hover {
+  animation: mark-flap 620ms cubic-bezier(0.45, 0, 0.55, 1) 2;
+}
+@keyframes mark-flap {
+  0%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  30% {
+    transform: rotate(9deg) scaleY(1.03);
+  }
+  65% {
+    transform: rotate(-12deg) scaleY(0.88);
+  }
+}
+@keyframes mark-beat {
+  0%,
+  16%,
+  100% {
+    transform: rotate(0deg) scaleY(1);
+  }
+  5% {
+    transform: rotate(8deg) scaleY(1.02);
+  }
+  11% {
+    transform: rotate(-10deg) scaleY(0.9);
+  }
+}
+@keyframes mark-tail {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  65% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes mark-tail-beat {
+  0%,
+  16%,
+  100% {
+    transform: rotate(0deg);
+  }
+  11% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes mark-glide {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-18px) rotate(-1.2deg);
+  }
+}
+
+.mark-lively .mark-wing {
+  animation:
+    mark-flap 700ms cubic-bezier(0.45, 0, 0.55, 1) 250ms 2,
+    mark-beat 4.5s ease-in-out 1.6s infinite;
+}
+.mark-lively .mark-tail {
+  animation:
+    mark-tail 700ms ease-in-out 250ms 2,
+    mark-tail-beat 4.5s ease-in-out 1.6s infinite;
+}
+.mark-lively .mark-glide {
+  animation: mark-glide 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark *,
+  .mark-host:hover .mark-wing-hover {
+    animation: none !important;
+  }
+}
+
+select.field:invalid {
+  color: var(--fg-muted);
+}
+
+@keyframes brand-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sky-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes sky-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-36px, 8px, 0);
+  }
+}
+@keyframes sky-twinkle {
+  0%,
+  100% {
+    opacity: var(--o, 0.6);
+  }
+  50% {
+    opacity: calc(var(--o, 0.6) * 0.35);
+  }
+}
+@keyframes sky-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.sky-arc {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: sky-draw 4800ms linear 400ms both;
+}
+.sky-drift-a {
+  animation: sky-drift 140s linear infinite alternate;
+}
+.sky-drift-b {
+  animation: sky-drift 95s linear infinite alternate;
+}
+.sky-drift-c {
+  animation: sky-drift 60s linear infinite alternate;
+}
+.sky-twinkle {
+  animation: sky-twinkle var(--t, 5s) ease-in-out var(--dl, 0s) infinite;
+}
+.sky-label {
+  animation: sky-fade 900ms var(--ease-brand) var(--dl, 0s) both;
+}
+
+@keyframes flap-in {
+  from {
+    opacity: 0;
+    transform: perspective(240px) rotateX(-90deg);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(240px) rotateX(0deg);
+  }
+}
+.flap-char {
+  display: inline-block;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
+}
+.flap-pre {
+  opacity: 0;
+  transform: perspective(240px) rotateX(-90deg);
+}
+.flap-go {
+  animation: flap-in 520ms var(--ease-brand) both;
+  animation-delay: var(--d, 0ms);
+}
+.flap-tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55em;
+  height: 2.1em;
+  margin-right: 2px;
+  border: 1px solid rgb(245 243 238 / 0.1);
+  background-color: #0a1b33;
+  background-image: linear-gradient(
+    to bottom,
+    transparent calc(50% - 0.5px),
+    rgb(0 0 0 / 0.55) calc(50% - 0.5px),
+    rgb(0 0 0 / 0.55) calc(50% + 0.5px),
+    transparent calc(50% + 0.5px)
+  );
+  border-radius: 2px;
+}
+
+.pass {
+  --r: 11px;
+  display: flex;
+  flex-direction: column;
+}
+.pass[data-tone="dark"] {
+  --pass-bg: #10264a;
+  --pass-line: rgb(245 243 238 / 0.16);
+}
+.pass[data-tone="light"] {
+  --pass-bg: #fbfaf6;
+  --pass-line: rgb(10 27 51 / 0.18);
+}
+.pass-stub,
+.pass-main {
+  background-color: var(--pass-bg);
+  border: 1px solid var(--pass-line);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.pass-stub {
+  border-bottom: 0;
+  border-radius: 6px 6px 0 0;
+  background-image:
+    radial-gradient(circle calc(var(--r) + 1px) at 0 100%, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle calc(var(--r) + 1px) at 100% 100%, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px));
+  -webkit-mask-image:
+    radial-gradient(circle var(--r) at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+    radial-gradient(circle var(--r) at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+  mask-image:
+    radial-gradient(circle var(--r) at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+    radial-gradient(circle var(--r) at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+}
+.pass-main {
+  border-top: 1px dashed var(--pass-line);
+  border-radius: 0 0 6px 6px;
+  background-image:
+    radial-gradient(circle calc(var(--r) + 1px) at 0 0, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px)),
+    radial-gradient(circle calc(var(--r) + 1px) at 100% 0, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px));
+  -webkit-mask-image:
+    radial-gradient(circle var(--r) at 0 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+    radial-gradient(circle var(--r) at 100% 0, transparent calc(var(--r) - 0.5px), #000 var(--r));
+  mask-image:
+    radial-gradient(circle var(--r) at 0 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+    radial-gradient(circle var(--r) at 100% 0, transparent calc(var(--r) - 0.5px), #000 var(--r));
+}
+
+@media (min-width: 48rem) {
+  .pass {
+    flex-direction: row;
+  }
+  .pass-stub {
+    flex: 0 0 17rem;
+    border-bottom: 1px solid var(--pass-line);
+    border-right: 0;
+    border-radius: 6px 0 0 6px;
+    background-image:
+      radial-gradient(circle calc(var(--r) + 1px) at 100% 0, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px)),
+      radial-gradient(circle calc(var(--r) + 1px) at 100% 100%, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px));
+    -webkit-mask-image:
+      radial-gradient(circle var(--r) at 100% 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+      radial-gradient(circle var(--r) at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+    mask-image:
+      radial-gradient(circle var(--r) at 100% 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+      radial-gradient(circle var(--r) at 100% 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+  }
+  .pass-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    border-top: 1px solid var(--pass-line);
+    border-left: 1px dashed var(--pass-line);
+    border-radius: 0 6px 6px 0;
+    background-image:
+      radial-gradient(circle calc(var(--r) + 1px) at 0 0, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px)),
+      radial-gradient(circle calc(var(--r) + 1px) at 0 100%, transparent var(--r), var(--pass-line) var(--r), var(--pass-line) calc(var(--r) + 1px), transparent calc(var(--r) + 1px));
+    -webkit-mask-image:
+      radial-gradient(circle var(--r) at 0 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+      radial-gradient(circle var(--r) at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+    mask-image:
+      radial-gradient(circle var(--r) at 0 0, transparent calc(var(--r) - 0.5px), #000 var(--r)),
+      radial-gradient(circle var(--r) at 0 100%, transparent calc(var(--r) - 0.5px), #000 var(--r));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .sky-arc {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+  }
+  .sky-drift-a,
+  .sky-drift-b,
+  .sky-drift-c,
+  .sky-twinkle {
+    animation: none !important;
+  }
+  .sky-marker {
+    display: none;
+  }
+  .flap-pre {
+    opacity: 1;
+    transform: none;
+  }
+}
