@@ -161,6 +161,7 @@ export type Site = {
       name: string;
       url: string | null;
       logo: { src: string; width: number; height: number; scale?: number } | null;
+      sectors?: string[];
     }[];
   };
 
@@ -172,8 +173,18 @@ export type Site = {
   };
 
   legal: {
-    privacy: { seo: Seo; title: string; updated: string; sections: { heading: string; body: string[] }[] };
-    terms: { seo: Seo; title: string; updated: string; sections: { heading: string; body: string[] }[] };
-    disclaimer: { seo: Seo; title: string; updated: string; sections: { heading: string; body: string[] }[] };
+    privacy: LegalDoc;
+    terms: LegalDoc;
+    disclaimer: LegalDoc;
   };
+};
+
+export type LegalBlock = string | { sub: string } | { list: string[] } | { alpha: string[] } | { clauses: string[] };
+
+export type LegalDoc = {
+  seo: Seo;
+  title: string;
+  updated: string;
+  intro?: LegalBlock[];
+  sections: { heading: string; body: LegalBlock[] }[];
 };

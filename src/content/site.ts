@@ -1,3 +1,4 @@
+import { privacyText, termsText } from "./legal";
 import type { Site } from "./types";
 
 export const site: Site = {
@@ -668,6 +669,13 @@ export const site: Site = {
       { name: "NextBigBox", url: "https://www.nextbigbox.in", logo: { src: "/logos/nextbigbox.png", width: 360, height: 160 } },
       { name: "BlackSuit", url: "https://www.blacksuit.io", logo: { src: "/logos/blacksuit.png", width: 816, height: 160, scale: 1.2 } },
       { name: "Cashpey", url: "https://www.cashpey.com", logo: { src: "/logos/cashpey.png", width: 257, height: 160 } },
+      {
+        name: "Dehaat Tech India Private Limited",
+        url: "https://dtipl.in/",
+        logo: { src: "/logos/dtipl.png", width: 346, height: 160 },
+        sectors: ["Agritech", "Real estate"],
+      },
+      { name: "Join to Lead", url: "https://www.jointolead.com/", logo: { src: "/logos/jointolead.png", width: 152, height: 160 } },
     ],
   },
 
@@ -728,78 +736,8 @@ export const site: Site = {
           "How Light Infusion Ventures collects, uses and protects your personal data under the Digital Personal Data Protection Act, 2023.",
       },
       title: "Privacy policy",
-      updated: "29 November 2026",
-      sections: [
-        {
-          heading: "Who we are",
-          body: [
-            "Light Infusion Ventures (\"we\", \"us\") runs the website lightinfusionventure.com. For the personal data you give us through this site, we are the data fiduciary under the Digital Personal Data Protection Act, 2023 (the DPDP Act).",
-            "You can reach us at anuj@lightinfusionventure.com.",
-          ],
-        },
-        {
-          heading: "What we collect",
-          body: [
-            "Through the founder pitch form: your name, email, phone number (optional), company name, a one-line description of your company, sector, stage, a link to your deck and whether it is your first company.",
-            "Through the investor form: your name, email, phone number (optional), whether you invest as an individual or through an organisation, the organisation's name (optional), LinkedIn profile (optional) and any note you write.",
-            "If you email us, we keep the email and your address. We don't ask for Aadhaar, PAN, bank details or other sensitive data through these forms. Please don't send them.",
-          ],
-        },
-        {
-          heading: "Who can use our forms",
-          body: [
-            "You must be 18 or older to send us a pitch or an investor enquiry. We don't knowingly collect data from children. If you think a child has sent us their details, write to anuj@lightinfusionventure.com and we'll delete them.",
-          ],
-        },
-        {
-          heading: "Why we use it",
-          body: [
-            "Founder form: to evaluate your pitch and to contact you about it.",
-            "Investor form: to contact you about co-investing in early-stage startups.",
-            "We don't sell your data. We don't use it for advertising. We don't share a founder's pitch with a co-investor without asking the founder first.",
-          ],
-        },
-        {
-          heading: "Who handles your data for us",
-          body: [
-            "Form submissions are processed by Web3Forms, which delivers them to our email. The website is hosted by Vercel. These providers handle data only to run those services. They have their own privacy policies.",
-            "These providers may store or process your data outside India. By using the forms, you consent to that transfer.",
-          ],
-        },
-        {
-          heading: "How long we keep it",
-          body: [
-            "We keep a pitch or investor enquiry for as long as we need it for the purpose you gave it for, then delete it. If we haven't been in touch for 24 months, we'll delete it unless you ask us to keep it.",
-            "If you withdraw your consent, we'll delete your data unless the law requires us to keep it.",
-          ],
-        },
-        {
-          heading: "Your rights",
-          body: [
-            "Under the DPDP Act you can ask us for a summary of the personal data we hold about you, ask us to correct or complete it, ask us to erase it, and nominate someone to exercise these rights for you if you die or become unable to.",
-            "Write to anuj@lightinfusionventure.com and we'll respond within a reasonable time.",
-          ],
-        },
-        {
-          heading: "Withdrawing consent",
-          body: [
-            "You can withdraw your consent at any time by emailing anuj@lightinfusionventure.com. It will be as easy to withdraw as it was to give. Withdrawing doesn't affect what we did with your data before you withdrew.",
-          ],
-        },
-        {
-          heading: "Grievance officer",
-          body: [
-            "If you have a complaint about how we handle your data, write to our grievance officer at anuj@lightinfusionventure.com.",
-            "If we don't resolve it, you can complain to the Data Protection Board of India once it is operational.",
-          ],
-        },
-        {
-          heading: "Changes to this policy",
-          body: [
-            "If we change this policy, we'll update the date at the top of this page.",
-          ],
-        },
-      ],
+      updated: "7 December 2026",
+      ...privacyText,
     },
 
     terms: {
@@ -808,56 +746,8 @@ export const site: Site = {
         description: "The terms for using the Light Infusion Ventures website.",
       },
       title: "Terms of use",
-      updated: "29 November 2026",
-      sections: [
-        {
-          heading: "Using this site",
-          body: [
-            "By using lightinfusionventure.com you agree to these terms. If you don't agree, please don't use the site.",
-          ],
-        },
-        {
-          heading: "No offer, no advice",
-          body: [
-            "The content on this site is general information. It is not an offer to sell or a solicitation to buy any security, and it is not investment, legal or tax advice. Please read the disclaimer page as well.",
-          ],
-        },
-        {
-          heading: "Submitting information",
-          body: [
-            "Submitting a pitch or an investor form doesn't create any agreement between you and Light Infusion Ventures, and doesn't oblige either side to invest or to accept an investment.",
-            "Please give accurate information. Please don't submit anything you don't have the right to share.",
-          ],
-        },
-        {
-          heading: "Our content",
-          body: [
-            "The text, design and brand on this site belong to Light Infusion Ventures unless stated otherwise. Please don't copy them without our written permission.",
-          ],
-        },
-        {
-          heading: "Third-party links",
-          body: [
-            "We may link to other websites. We don't control them and aren't responsible for what's on them.",
-          ],
-        },
-        {
-          heading: "Limits on our liability",
-          body: [
-            "We try to keep this site accurate and available, but we don't promise that it will always be either. To the extent the law allows, we aren't liable for any loss that arises from using the site or relying on what it says.",
-          ],
-        },
-        {
-          heading: "Governing law",
-          body: [
-            "These terms are governed by the laws of India. Courts in India will have jurisdiction.",
-          ],
-        },
-        {
-          heading: "Contact",
-          body: ["Write to anuj@lightinfusionventure.com."],
-        },
-      ],
+      updated: "7 December 2026",
+      ...termsText,
     },
 
     disclaimer: {
@@ -867,12 +757,12 @@ export const site: Site = {
           "Light Infusion Ventures is not a SEBI-registered investment adviser. Nothing on this site is an offer or investment advice. Startup investing is high-risk.",
       },
       title: "Disclaimer",
-      updated: "29 November 2026",
+      updated: "7 December 2026",
       sections: [
         {
           heading: "Not an offer",
           body: [
-            "Nothing on this website is an offer to sell, or a solicitation of an offer to buy, any security or investment product. We aren't collecting money from anyone through this site.",
+            "Nothing on this website is an offer to buy or sell, or a solicitation of an offer to buy or sell, any security or investment product. We aren't collecting money from anyone through this site.",
           ],
         },
         {
