@@ -144,6 +144,7 @@ export const site: Site = {
     teamSection: {
       label: "THE TEAM",
       title: "Who you'll work with",
+      lead: "Nobody feels ready for their first company.\nStart anyway.",
     },
     firstTimers: {
       label: "FIRST-TIMERS",
@@ -722,7 +723,7 @@ export const site: Site = {
         role: "Managing Partner",
         bio: "TODO(anuj): one line, in his words",
         background: [],
-        quote: null,
+        quote: "You'll hear no a hundred times. You only need one yes to start.",
       },
     ],
     hiringNote: null,

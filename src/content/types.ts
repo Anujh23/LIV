@@ -99,7 +99,7 @@ export type Site = {
       tiles: CollageTile[];
     };
     pillars: { label: string; title: string; items: { label: string; line: string }[] };
-    teamSection: { label: string; title: string };
+    teamSection: { label: string; title: string; lead: string };
     firstTimers: {
       label: string;
       title: string;

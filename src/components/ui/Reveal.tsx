@@ -12,16 +12,13 @@ type Props = {
 
 export default function Reveal({ children, className, delay = 0, as = "div" }: Props) {
   const reduce = useReducedMotion();
-  if (reduce) {
-    const Tag = as;
-    return <Tag className={className}>{children}</Tag>;
-  }
   const M = motion[as];
   return (
     <M
+      data-reveal
       className={className}
       initial={{ opacity: 0, y: 14 }}
-      whileInView={{ opacity: 1, y: 0 }}
+      whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-10% 0px" }}
       transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay }}
     >

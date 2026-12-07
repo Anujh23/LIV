@@ -105,6 +105,7 @@ export default function TeamSection({ className = "bg-sheet" }: { className?: st
           <p className="label text-fg-muted">{teamSection.label}</p>
           <h2 className="font-display text-step-3 text-navy">{teamSection.title}</h2>
         </div>
+        <p className="mt-10 max-w-[18ch] whitespace-pre-line font-display text-step-4 leading-[1.1] text-navy md:mt-14">{teamSection.lead}</p>
 
         <ul className="mt-10 grid gap-x-12 gap-y-12 md:mt-14 lg:grid-cols-2">
           {founders.map((m, i) => (
