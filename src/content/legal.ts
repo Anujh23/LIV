@@ -178,7 +178,7 @@ export const privacyText: Pick<LegalDoc, "intro" | "sections"> = {
           "We currently use:",
           {
             list: [
-              "Hostinger: for our email, including the founder and investor enquiries sent to our email addresses;",
+              "GoDaddy: for our email, including the founder and investor enquiries sent to our email addresses;",
               "GitHub Pages: for hosting the Website.",
             ],
           },
