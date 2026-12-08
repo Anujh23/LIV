@@ -29,8 +29,8 @@ export const site: Site = {
       instagram: null,
     },
     web3formsKeys: {
-      pitch: null,
-      investor: null,
+      pitch: "724af429-f259-4f2b-8e07-519148f97326",
+      investor: "22fa9a7b-be34-4ee6-9e0e-7b0a27d773a2",
     },
   },
 
@@ -595,8 +595,8 @@ export const site: Site = {
         "I'm 18 or older, and I agree that Light Infusion Ventures may use the details above to contact me about early-stage investing.",
       submit: "Send my details",
       success: {
-        title: "Details received.",
-        body: "We'll get in touch by email. This isn't an offer, and you're not committed to anything.",
+        title: "Thank you. Your details are with us.",
+        body: "We'll write to you by email. Want to add something? Write to investor@lightinfusionventure.com.",
       },
       error: "Something went wrong and your details didn't go through. Please try again, or email us directly.",
       fallback: "Prefer email? Write to",
@@ -738,7 +738,7 @@ export const site: Site = {
           "How Light Infusion Ventures collects, uses and protects your personal data under the Digital Personal Data Protection Act, 2023.",
       },
       title: "Privacy policy",
-      updated: "7 December 2026",
+      updated: "8 December 2026",
       ...privacyText,
     },
 

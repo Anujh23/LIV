@@ -61,7 +61,7 @@ export default function LeadForm({ copy, accessKey, to, subject }: Props) {
   if (status === "sent") {
     return (
       <div role="status" aria-live="polite" className="py-4">
-        <p className="label text-accent">Received</p>
+        <p className="label text-accent">Checked in</p>
         <h3 className="mt-3 font-display text-step-2 text-fg">{copy.success.title}</h3>
         <p className="mt-4 max-w-prose text-fg-muted">{copy.success.body}</p>
       </div>

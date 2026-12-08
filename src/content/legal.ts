@@ -178,6 +178,7 @@ export const privacyText: Pick<LegalDoc, "intro" | "sections"> = {
           "We currently use:",
           {
             list: [
+              "Web3Forms: for delivering the founder and investor forms on the Website to our email. Its servers are in the United States;",
               "GoDaddy: for our email, including the founder and investor enquiries sent to our email addresses;",
               "GitHub Pages: for hosting the Website.",
             ],
