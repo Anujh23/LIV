@@ -17,11 +17,11 @@ export const metadata = pageMeta(f.seo, "/founders");
 
 export default function FoundersPage() {
   const meta = [
-    config.responseDays ? { label: "Reply", value: `${config.responseDays} days` } : null,
-    config.chequeSize ? { label: "Cheque", value: config.chequeSize } : null,
+    { label: "First cheque", value: "Based on what you've shown" },
+    { label: "Reply", value: `Within ${config.responseDays} days` },
     { label: "Stage", value: "Idea → Pre-seed → Seed" },
     { label: "Send", value: "A deck or one line" },
-  ].filter((m): m is { label: string; value: string } => m !== null);
+  ];
 
   return (
     <>

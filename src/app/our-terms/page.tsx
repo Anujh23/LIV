@@ -5,18 +5,11 @@ import PageHero from "@/components/sections/PageHero";
 import Reveal from "@/components/ui/Reveal";
 
 const t = site.ourTerms;
-const { config } = site;
 
 export const metadata = pageMeta(t.seo, "/our-terms");
 
-function rowValue(r: (typeof t.glance.rows)[number]): string | null {
-  if (r.source === "chequeSize") return config.chequeSize;
-  if (r.source === "responseDays") return config.responseDays ? `We aim to reply within ${config.responseDays} days of the first chat.` : null;
-  return r.value;
-}
-
 export default function OurTermsPage() {
-  const rows = t.glance.rows.map((r) => ({ term: r.term, value: rowValue(r) })).filter((r) => r.value);
+  const rows = t.glance.rows.filter((r) => r.value);
   const docs = [
     { label: "Sample term sheet (illustrative)", href: t.documents.termSheetUrl },
     { label: "Sample shareholders' agreement (illustrative)", href: t.documents.shaUrl },

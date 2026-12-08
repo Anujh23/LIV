@@ -36,6 +36,7 @@ export default function Home() {
           >
             {hero.headline.split("\n").map((line, i) => (
               <span key={i} className="block">
+                {i > 0 && " "}
                 {keepHyphens(line)}
               </span>
             ))}

@@ -1,6 +1,8 @@
 import { privacyText, termsText } from "./legal";
 import type { Site } from "./types";
 
+const replyDays = 7;
+
 export const site: Site = {
   config: {
     domain: "lightinfusionventure.com",
@@ -10,8 +12,7 @@ export const site: Site = {
       pitch: "pitch@lightinfusionventure.com",
       investor: "investor@lightinfusionventure.com",
     },
-    chequeSize: null,
-    responseDays: null,
+    responseDays: replyDays,
     entity: {
       legalName: null,
       cin: null,
@@ -83,7 +84,7 @@ export const site: Site = {
     seo: {
       title: "Light Infusion Ventures | Venture capital & startup accelerator",
       description:
-        "Light Infusion Ventures is venture capital and a startup accelerator for first-time founders: a first cheque at pre-seed, hands-on help from operators in fintech, banks, NBFCs, tech and real estate, and room to follow on at seed.",
+        "Venture capital and startup accelerator for first-time founders in India. A first cheque at pre-seed, and hands-on help from fintech, bank and NBFC operators.",
     },
 
     hero: {
@@ -379,9 +380,9 @@ export const site: Site = {
 
   founders: {
     seo: {
-      title: "Pitch us | Light Infusion Ventures",
+      title: "Pre-seed funding for first-time founders | Light Infusion",
       description:
-        "First company? Pitch Light Infusion Ventures, venture capital and startup accelerator. We write pre-seed cheques for first-time founders, and a partner reads every pitch.",
+        `Building your first company? Pitch Light Infusion Ventures with a deck or one line. A partner reads every pitch, and we aim to reply within ${replyDays} days.`,
     },
     hero: {
       eyebrow: "FOR FIRST-TIME FOUNDERS",
@@ -495,7 +496,7 @@ export const site: Site = {
       submit: "Send my pitch",
       success: {
         title: "Pitch received.",
-        body: "A partner will read it. We'll reply to the email you gave us.",
+        body: `A partner will read it. We aim to reply within ${replyDays} days, to the email you gave us.`,
       },
       error: "Something went wrong and your pitch didn't go through. Please try again, or email us directly.",
       fallback: "Prefer email? Write to",
@@ -523,7 +524,7 @@ export const site: Site = {
         },
         {
           q: "What happens after I pitch?",
-          a: "A partner reads it. If it's a fit, we have a first chat about your customer, then a deep dive into your product, market and numbers. If we both want to go ahead, we discuss terms. If we pass, we aim to tell you why, so you leave with something you can use.",
+          a: `A partner reads it, and we aim to reply within ${replyDays} days, even if it's a no. If it's a fit, we have a first chat about your customer, then a deep dive into your product, market and numbers. If we both want to go ahead, we discuss terms. If we pass, we aim to tell you why, so you leave with something you can use.`,
         },
         {
           q: "What help do I get after the cheque?",
@@ -537,7 +538,7 @@ export const site: Site = {
     seo: {
       title: "For investors | Light Infusion Ventures",
       description:
-        "How investors can back first-time founders alongside Light Infusion Ventures: introductions only with the founder's consent, your own diligence, direct investment in the company. Startup investing is high-risk.",
+        "How investors can join us deal by deal: introductions only with the founder's consent, your own diligence, direct investment. Startup investing is high-risk.",
     },
     hero: {
       eyebrow: "FOR INVESTORS",
@@ -604,9 +605,9 @@ export const site: Site = {
 
   ourTerms: {
     seo: {
-      title: "Our terms | Light Infusion Ventures",
+      title: "Pre-seed terms explained for founders | Light Infusion",
       description:
-        "How Light Infusion Ventures invests at pre-seed: who invests, what you'd sign, what we won't ask for, and a glossary of the words in a term sheet.",
+        "How Light Infusion Ventures invests at pre-seed, plus simple meanings of pre-money valuation, dilution, CCPS and other words in a term sheet.",
     },
     hero: {
       eyebrow: "FOR FOUNDERS",
@@ -619,10 +620,10 @@ export const site: Site = {
       rows: [
         { term: "Who invests", value: "Our partners, each deciding deal by deal. No pooled money." },
         { term: "Stage", value: "Pre-seed. We may follow on at seed if the company shows traction; that isn't a commitment." },
-        { term: "Cheque size", value: null, source: "chequeSize" },
+        { term: "First cheque", value: "The amount depends on what you've shown so far: customer conversations, a demo or first users. You don't need revenue." },
         { term: "Instrument", value: null },
         { term: "Board seat", value: "We don't usually ask for one at pre-seed." },
-        { term: "Decision", value: null, source: "responseDays" },
+        { term: "Reply", value: `We aim to reply to every pitch within ${replyDays} days, even if it's a no.` },
         { term: "Fee to pitch", value: null },
       ],
     },
@@ -744,7 +745,7 @@ export const site: Site = {
     terms: {
       seo: {
         title: "Terms of use | Light Infusion Ventures",
-        description: "The terms for using the Light Infusion Ventures website.",
+        description: "The terms for using the Light Infusion Ventures website and sending us your startup pitch.",
       },
       title: "Terms of use",
       updated: "7 December 2026",

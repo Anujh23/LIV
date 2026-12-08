@@ -9,8 +9,7 @@ export type Config = {
   domain: string;
   siteUrl: string;
   emails: { general: string; pitch: string; investor: string };
-  chequeSize: string | null;
-  responseDays: number | null;
+  responseDays: number;
   entity: { legalName: string | null; cin: string | null; address: string | null; mapUrl: string | null };
   grievanceOfficer: { name: string | null; email: string };
   social: { linkedin: string | null; x: string | null; instagram: string | null };
@@ -145,7 +144,7 @@ export type Site = {
     glance: {
       label: string;
       title: string;
-      rows: { term: string; value: string | null; source?: "chequeSize" | "responseDays" }[];
+      rows: { term: string; value: string | null }[];
     };
     never: { label: string; title: string; items: { text: string; confirmed: boolean }[] };
     glossary: { label: string; title: string; intro: string; items: { term: string; meaning: string }[] };

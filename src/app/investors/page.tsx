@@ -13,8 +13,7 @@ export default function InvestorsPage() {
   const meta = [
     { label: "Mode", value: "Deal by deal" },
     { label: "You invest", value: "Directly in the company" },
-    config.responseDays ? { label: "Reply", value: `${config.responseDays} days` } : null,
-  ].filter((m): m is { label: string; value: string } => m !== null);
+  ];
 
   return (
     <>

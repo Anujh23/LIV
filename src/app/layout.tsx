@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Newsreader, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
 import { site } from "@/content/site";
-import { organizationJsonLd } from "@/lib/seo";
+import { siteJsonLd } from "@/lib/seo";
 import Header from "@/components/site/Header";
 import Footer from "@/components/site/Footer";
 import "./globals.css";
@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   title: { default: site.home.seo.title, template: `%s · ${site.brand.name}` },
   description: site.home.seo.description,
   applicationName: site.brand.name,
-  alternates: { canonical: "/" },
+  keywords: [site.brand.name, "pre-seed funding India", "first-time founders", "startup accelerator India", "venture capital India", "first cheque", "fintech startup funding", "proptech startup funding"],
   openGraph: {
     type: "website",
     siteName: site.brand.name,
@@ -65,7 +65,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: organizationJsonLd() }}
+          dangerouslySetInnerHTML={{ __html: siteJsonLd() }}
         />
       </body>
     </html>
